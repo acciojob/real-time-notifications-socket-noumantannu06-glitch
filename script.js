@@ -5,7 +5,7 @@ const disconnectButton = document.getElementById("disconnect-button");
 const notificationsDiv = document.getElementById("notifications");
 const wsUrl = "wss://socketsbay.com/wss/v2/1/demo/";
 let socket;
-let reconnectTimeout = null;
+let reconnectTimer = null;
 
 const displayNotification = (message) => {
   const p = document.createElement("p");
@@ -35,8 +35,8 @@ const connectWebSocket = () => {
     disconnectButton.disabled = true;
     displayNotification("Disconnected from server");
 
-    if (reconnectTimeout) clearTimeout(reconnectTimeout);
-    reconnectTimeout = setTimeout(() => {
+    if (reconnectTimer) clearTimeout(reconnectTimer);
+    reconnectTimer = setTimeout(() => {
       connectWebSocket();
     }, 10000);
   });
